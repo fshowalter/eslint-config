@@ -45,6 +45,12 @@ describe("frankFrontend", () => {
       );
     });
 
+    // Regression: the type-checked rules used to crash on the virtual files
+    // eslint-plugin-astro extracts from <script> blocks.
+    it("lints <script> blocks without crashing", async () => {
+      await assert.doesNotReject(ruleIdsFor("src/script.astro"));
+    });
+
     it("accepts known Tailwind classes", async () => {
       const ruleIds = await ruleIdsFor("src/clean.astro");
 

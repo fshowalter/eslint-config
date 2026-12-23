@@ -35,9 +35,15 @@ export default function frankFrontend({
     }),
     eslintPluginAstro.configs.recommended,
     {
+      // Astro's recommended config sets `project: null` for the virtual files
+      // it extracts from <script> blocks (`*.astro/*.ts`). Re-enable type
+      // information after it, as the sites' original configs did, or the
+      // type-checked rules crash on those files.
       languageOptions: {
         parserOptions: {
           extraFileExtensions: [".astro"],
+          project: true,
+          tsconfigRootDir,
         },
       },
       rules: {
