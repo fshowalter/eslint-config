@@ -6,7 +6,7 @@ import tsEslint from "typescript-eslint";
 
 import separateTypeImports from "./plugin/index.js";
 
-// Re-exported so configs built on this one (eslint-config-frank-astro-and-tailwind, or a
+// Re-exported so configs built on this one (@fshowalter/eslint-config-astro-and-tailwind, or a
 // project's own overrides) can use them without depending on them directly.
 export { defineConfig } from "eslint/config";
 export { default as tsEslint } from "typescript-eslint";

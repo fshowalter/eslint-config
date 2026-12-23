@@ -94,8 +94,12 @@ describe("frank", () => {
       assert.ok(ruleIds.includes("no-restricted-imports"), ruleIds.join(", "));
     });
 
+    // A separate copy of the fixture: with CI=true, typescript-eslint infers
+    // single-run mode, and linting the same file twice in one process then
+    // crashes TypeScript 6.0.3 (normalizeSlashes(undefined) in
+    // getLocalModuleSpecifier). See typescript-eslint/typescript-eslint#12749.
     it("are allowed with restrictParentImports: false", async () => {
-      const ruleIds = await ruleIdsFor("src/nested/parent-import.ts", {
+      const ruleIds = await ruleIdsFor("src/nested/parent-import-allowed.ts", {
         restrictParentImports: false,
       });
 
