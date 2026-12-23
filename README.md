@@ -2,7 +2,11 @@
 
 Shared eslint config for my Astro + Tailwind sites, built on
 [eslint-config-frank](https://github.com/fshowalter/eslint-config-frank). Adds
-Astro, better-tailwindcss and, optionally, React and Vitest rules.
+Astro and better-tailwindcss rules. For React components and Vitest tests, layer
+[eslint-config-frank-react](https://github.com/fshowalter/eslint-config-frank-react)
+and
+[eslint-config-frank-vitest](https://github.com/fshowalter/eslint-config-frank-vitest)
+on top.
 
 ## Install
 
@@ -20,13 +24,10 @@ import frankFrontend from "eslint-config-frank-frontend";
 
 export default frankFrontend({
   tsconfigRootDir: import.meta.dirname,
-  react: true,
-  vitest: true,
 });
 ```
 
-Options: `tailwindEntryPoint` (default `src/css/tailwind.css`), `react`,
-`vitest` (both default `false`) and `ignores` (extra paths, added to `dist/`,
+Options: `tailwindEntryPoint` (default `src/css/tailwind.css`) and `ignores` (extra paths, added to `dist/`,
 `.astro/`, `content/`, `public/` and `coverage/`).
 
 `package.json` scripts use the base package's CLI:

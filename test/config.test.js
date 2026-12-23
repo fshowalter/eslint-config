@@ -58,40 +58,6 @@ describe("frankFrontend", () => {
     });
   });
 
-  describe("in TSX files", () => {
-    it("applies the React rules when react is on", async () => {
-      const ruleIds = await ruleIdsFor("src/List.tsx", { react: true });
-
-      assert.ok(
-        ruleIds.some((id) => id.startsWith("@eslint-react/")),
-        ruleIds.join(", "),
-      );
-    });
-
-    it("skips the React rules by default", async () => {
-      const ruleIds = await ruleIdsFor("src/List.tsx");
-
-      assert.ok(
-        ruleIds.every((id) => !id.startsWith("@eslint-react/")),
-        ruleIds.join(", "),
-      );
-    });
-  });
-
-  describe("in test files", () => {
-    it("applies the Vitest rules when vitest is on", async () => {
-      const ruleIds = await ruleIdsFor("src/math.test.ts", { vitest: true });
-
-      assert.ok(ruleIds.includes("vitest/expect-expect"), ruleIds.join(", "));
-    });
-
-    it("skips the Vitest rules by default", async () => {
-      const ruleIds = await ruleIdsFor("src/math.test.ts");
-
-      assert.ok(!ruleIds.includes("vitest/expect-expect"), ruleIds.join(", "));
-    });
-  });
-
   describe("ignores", () => {
     it("ignores the site build and content folders", async () => {
       const eslint = new ESLint({
