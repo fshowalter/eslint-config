@@ -11,13 +11,14 @@ const fixtureDir = path.join(testDir, "fixture");
 const bin = path.join(testDir, "..", "bin", "eslint-frank.js");
 
 /**
- * Runs the CLI in the fixture project and returns its exit status and
- * combined output.
+ * Runs the CLI in a project folder (the fixture by default) and returns its
+ * exit status and combined output.
  * @param {string[]} args
+ * @param {string} [cwd]
  */
-function run(args) {
+function run(args, cwd = fixtureDir) {
   const result = spawnSync(process.execPath, [bin, ...args], {
-    cwd: fixtureDir,
+    cwd,
     encoding: "utf8",
   });
 
@@ -53,8 +54,16 @@ describe("eslint-frank", () => {
     /** @type {string} */
     let target;
 
+    // --fix rewrites files, so it works on a copy in its own project folder.
+    // A temp folder inside the fixture would join the TypeScript program of
+    // the config tests, which run in parallel, and crash them when deleted.
+    // The copy sits beside the fixture, so its eslint.config.js import path
+    // still resolves.
     before(() => {
-      tmpDir = mkdtempSync(path.join(fixtureDir, "src", "tmp-"));
+      tmpDir = mkdtempSync(path.join(testDir, "tmp-"));
+      for (const file of ["eslint.config.js", "tsconfig.json"]) {
+        copyFileSync(path.join(fixtureDir, file), path.join(tmpDir, file));
+      }
       target = path.join(tmpDir, "mixed-import.ts");
       copyFileSync(path.join(fixtureDir, "src", "mixed-import.ts"), target);
       copyFileSync(
@@ -68,10 +77,7 @@ describe("eslint-frank", () => {
     });
 
     it("exits 0 once the violations are fixed", () => {
-      const { output, status } = run([
-        path.relative(fixtureDir, target),
-        "--fix",
-      ]);
+      const { output, status } = run(["mixed-import.ts", "--fix"], tmpDir);
 
       assert.equal(status, 0, output);
     });
