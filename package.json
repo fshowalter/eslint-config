@@ -1,0 +1,45 @@
+{
+  "name": "eslint-config-frank-frontend",
+  "version": "1.0.0",
+  "description": "Shared eslint config for Frank's Astro + Tailwind sites, built on eslint-config-frank.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "types"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "format": "prettier . --check",
+    "format:fix": "prettier . --write",
+    "knip": "knip",
+    "lint": "eslint-frank",
+    "lint:fix": "eslint-frank --fix",
+    "check": "tsc",
+    "build:types": "tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {
+    "eslint-config-frank": "*"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "eslint-config-frank": "git+https://github.com/fshowalter/eslint-config-frank.git",
+    "knip": "6.57.0",
+    "prettier": "3.10.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "@eslint-react/eslint-plugin": "5.30.9",
+    "@vitest/eslint-plugin": "1.6.28",
+    "eslint-plugin-astro": "3.2.3",
+    "eslint-plugin-better-tailwindcss": "4.12.0"
+  },
+  "types": "./types/index.d.ts"
+}
