@@ -1,4 +1,4 @@
-# eslint-config-frank-frontend
+# eslint-config-frank-astro-and-tailwind
 
 Shared eslint config for my Astro + Tailwind sites, built on
 [eslint-config-frank](https://github.com/fshowalter/eslint-config-frank). Adds
@@ -14,15 +14,15 @@ Install both packages. `allow-git = "root"` only allows git dependencies the
 project lists itself, so this package takes the base as a peer dependency:
 
 ```
-npm install -D git+https://github.com/fshowalter/eslint-config-frank.git git+https://github.com/fshowalter/eslint-config-frank-frontend.git
+npm install -D git+https://github.com/fshowalter/eslint-config-frank.git git+https://github.com/fshowalter/eslint-config-frank-astro-and-tailwind.git
 ```
 
 `eslint.config.js`:
 
 ```js
-import frankFrontend from "eslint-config-frank-frontend";
+import frankAstroAndTailwind from "eslint-config-frank-astro-and-tailwind";
 
-export default frankFrontend({
+export default frankAstroAndTailwind({
   tsconfigRootDir: import.meta.dirname,
 });
 ```

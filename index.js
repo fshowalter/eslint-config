@@ -3,7 +3,7 @@ import eslintPluginAstro from "eslint-plugin-astro";
 import eslintPluginBetterTailwindcss from "eslint-plugin-better-tailwindcss";
 
 /**
- * @typedef {object} FrankFrontendOptions
+ * @typedef {object} FrankAstroAndTailwindOptions
  * @property {string} tsconfigRootDir The project root; pass `import.meta.dirname`.
  * @property {string} [tailwindEntryPoint] The Tailwind CSS entry point.
  *   Defaults to `src/css/tailwind.css`.
@@ -15,9 +15,9 @@ import eslintPluginBetterTailwindcss from "eslint-plugin-better-tailwindcss";
  * The shared eslint config for Astro + Tailwind sites, built on
  * eslint-config-frank. Layer eslint-config-frank-react and
  * eslint-config-frank-vitest on top for React components and Vitest tests.
- * @param {FrankFrontendOptions} options
+ * @param {FrankAstroAndTailwindOptions} options
  */
-export default function frankFrontend({
+export default function frankAstroAndTailwind({
   ignores = [],
   tailwindEntryPoint = "src/css/tailwind.css",
   tsconfigRootDir,

@@ -1,5 +1,5 @@
 {
-  "name": "eslint-config-frank-frontend",
+  "name": "eslint-config-frank-astro-and-tailwind",
   "version": "1.0.0",
   "description": "Shared eslint config for Frank's Astro + Tailwind sites, built on eslint-config-frank.",
   "license": "MIT",

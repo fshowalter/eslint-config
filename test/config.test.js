@@ -4,7 +4,7 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import frankFrontend from "../index.js";
+import frankAstroAndTailwind from "../index.js";
 
 const fixtureDir = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -12,15 +12,15 @@ const fixtureDir = path.join(
 );
 
 /**
- * Lints one fixture file with the frontend config and returns the rule ids it
+ * Lints one fixture file with the Astro and Tailwind config and returns the rule ids it
  * reports.
  * @param {string} file Path relative to the fixture project.
- * @param {Partial<import("../index.js").FrankFrontendOptions>} [options]
+ * @param {Partial<import("../index.js").FrankAstroAndTailwindOptions>} [options]
  */
 async function ruleIdsFor(file, options = {}) {
   const eslint = new ESLint({
     cwd: fixtureDir,
-    overrideConfig: frankFrontend({
+    overrideConfig: frankAstroAndTailwind({
       tailwindEntryPoint: path.join(fixtureDir, "src", "css", "tailwind.css"),
       tsconfigRootDir: fixtureDir,
       ...options,
@@ -34,7 +34,7 @@ async function ruleIdsFor(file, options = {}) {
   );
 }
 
-describe("frankFrontend", () => {
+describe("frankAstroAndTailwind", () => {
   describe("in Astro files", () => {
     it("flags unknown Tailwind classes", async () => {
       const ruleIds = await ruleIdsFor("src/page.astro");
@@ -62,7 +62,7 @@ describe("frankFrontend", () => {
     it("ignores the site build and content folders", async () => {
       const eslint = new ESLint({
         cwd: fixtureDir,
-        overrideConfig: frankFrontend({ tsconfigRootDir: fixtureDir }),
+        overrideConfig: frankAstroAndTailwind({ tsconfigRootDir: fixtureDir }),
         overrideConfigFile: true,
       });
 
