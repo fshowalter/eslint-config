@@ -1,8 +1,12 @@
 {
-  "name": "eslint-config-frank-vitest",
-  "version": "1.0.0",
-  "description": "Shared eslint config for Vitest tests, layered on eslint-config-frank.",
+  "name": "@fshowalter/eslint-config-vitest",
+  "version": "0.0.0-development",
+  "description": "Shared eslint config for Vitest tests, layered on @fshowalter/eslint-config.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fshowalter/eslint-config-vitest.git"
+  },
   "type": "module",
   "exports": {
     ".": {
@@ -25,17 +29,21 @@
     "build:types": "tsc -p tsconfig.build.json"
   },
   "peerDependencies": {
-    "eslint-config-frank": "*"
+    "@fshowalter/eslint-config": "^1.0.0"
   },
   "types": "./types/index.d.ts",
   "devDependencies": {
+    "@fshowalter/eslint-config": "1.0.0",
     "@types/node": "26.6.12",
-    "eslint-config-frank": "git+https://github.com/fshowalter/eslint-config-frank.git",
     "knip": "6.57.0",
     "prettier": "3.10.3",
     "typescript": "6.0.3"
   },
   "dependencies": {
     "@vitest/eslint-plugin": "1.6.28"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

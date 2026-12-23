@@ -4,8 +4,8 @@
  *   `src/**\/?(*.)+(spec|test).[jt]s?(x)`.
  */
 /**
- * The shared eslint config for Vitest tests, layered on eslint-config-frank
- * (or eslint-config-frank-astro-and-tailwind).
+ * The shared eslint config for Vitest tests, layered on @fshowalter/eslint-config
+ * (or @fshowalter/eslint-config-astro-and-tailwind).
  * @param {FrankVitestOptions} [options]
  */
 export default function frankVitest({ files, }?: FrankVitestOptions): import("eslint/config").ConfigObject[];
