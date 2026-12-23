@@ -4,7 +4,7 @@ Shared base eslint config, dependencies and CLI for my projects. Includes the
 `separate-type-imports` rule (formerly `eslint-plugin-separate-type-imports`).
 
 For Astro sites, add
-[@fshowalter/eslint-config-astro-and-tailwind](https://github.com/fshowalter/eslint-config-frank-astro-and-tailwind)
+[@fshowalter/eslint-config-astro-and-tailwind](https://github.com/fshowalter/eslint-config-astro-and-tailwind)
 as well.
 
 ## Install
