@@ -94,8 +94,11 @@ describe("frank", () => {
       assert.ok(ruleIds.includes("no-restricted-imports"), ruleIds.join(", "));
     });
 
+    // A separate copy of the fixture: linting the same file twice in one
+    // process crashes TypeScript 6.0.3 on Linux (normalizeSlashes(undefined)
+    // in getLocalModuleSpecifier) inside no-floating-promises.
     it("are allowed with restrictParentImports: false", async () => {
-      const ruleIds = await ruleIdsFor("src/nested/parent-import.ts", {
+      const ruleIds = await ruleIdsFor("src/nested/parent-import-allowed.ts", {
         restrictParentImports: false,
       });
 
