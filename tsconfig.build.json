@@ -1,0 +1,15 @@
+{
+  // Declaration-only build. Consumers import the .js sources directly, but
+  // TypeScript consumers (and type-checked eslint configs) need .d.ts files, so
+  // these are generated from the JSDoc annotations and committed. Regenerate with
+  // `npm run build:types`; CI fails if the committed output is stale.
+  "extends": "./tsconfig.json",
+  "include": ["index.js"],
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationMap": true,
+    "declarationDir": "types"
+  }
+}
