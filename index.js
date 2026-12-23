@@ -6,6 +6,11 @@ import tsEslint from "typescript-eslint";
 
 import separateTypeImports from "./plugin/index.js";
 
+// Re-exported so configs built on this one (eslint-config-frank-frontend, or a
+// project's own overrides) can use them without depending on them directly.
+export { defineConfig } from "eslint/config";
+export { default as tsEslint } from "typescript-eslint";
+
 /**
  * @typedef {object} FrankOptions
  * @property {string} tsconfigRootDir The project root; pass `import.meta.dirname`.
