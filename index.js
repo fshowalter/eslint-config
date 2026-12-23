@@ -1,4 +1,4 @@
-import frank, { defineConfig, tsEslint } from "eslint-config-frank";
+import frank, { defineConfig, tsEslint } from "@fshowalter/eslint-config";
 import eslintPluginAstro from "eslint-plugin-astro";
 import eslintPluginBetterTailwindcss from "eslint-plugin-better-tailwindcss";
 
@@ -13,8 +13,8 @@ import eslintPluginBetterTailwindcss from "eslint-plugin-better-tailwindcss";
 
 /**
  * The shared eslint config for Astro + Tailwind sites, built on
- * eslint-config-frank. Layer eslint-config-frank-react and
- * eslint-config-frank-vitest on top for React components and Vitest tests.
+ * @fshowalter/eslint-config. Layer @fshowalter/eslint-config-react and
+ * @fshowalter/eslint-config-vitest on top for React components and Vitest tests.
  * @param {FrankAstroAndTailwindOptions} options
  */
 export default function frankAstroAndTailwind({
