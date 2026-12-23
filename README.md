@@ -2,7 +2,7 @@
 
 Shared eslint rules for React, layered on
 [eslint-config-frank](https://github.com/fshowalter/eslint-config-frank) or
-[eslint-config-frank-frontend](https://github.com/fshowalter/eslint-config-frank-frontend).
+[eslint-config-frank-astro-and-tailwind](https://github.com/fshowalter/eslint-config-frank-astro-and-tailwind).
 
 ## Install
 
@@ -17,11 +17,11 @@ npm install -D git+https://github.com/fshowalter/eslint-config-frank.git git+htt
 
 ```js
 import { defineConfig } from "eslint-config-frank";
-import frankFrontend from "eslint-config-frank-frontend";
+import frankAstroAndTailwind from "eslint-config-frank-astro-and-tailwind";
 import frankReact from "eslint-config-frank-react";
 
 export default defineConfig(
-  frankFrontend({ tsconfigRootDir: import.meta.dirname }),
+  frankAstroAndTailwind({ tsconfigRootDir: import.meta.dirname }),
   frankReact(),
 );
 ```

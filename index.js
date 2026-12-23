@@ -8,7 +8,7 @@ import { defineConfig } from "eslint-config-frank";
 
 /**
  * The shared eslint config for React components, layered on eslint-config-frank
- * (or eslint-config-frank-frontend).
+ * (or eslint-config-frank-astro-and-tailwind).
  * @param {FrankReactOptions} [options]
  */
 export default function frankReact({ files = ["**/*.tsx"] } = {}) {
