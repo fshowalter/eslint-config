@@ -1,0 +1,46 @@
+{
+  "name": "eslint-config-frank",
+  "version": "1.0.0",
+  "description": "Shared base eslint config, plugin and CLI for Frank's projects.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./plugin": "./plugin/index.js"
+  },
+  "bin": {
+    "eslint-frank": "./bin/eslint-frank.js"
+  },
+  "files": [
+    "index.js",
+    "bin",
+    "plugin"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "format": "prettier . --check",
+    "format:fix": "prettier . --write",
+    "knip": "knip",
+    "lint": "node bin/eslint-frank.js",
+    "lint:fix": "node bin/eslint-frank.js --fix",
+    "check": "tsc"
+  },
+  "peerDependencies": {
+    "typescript": ">=5.0.0"
+  },
+  "dependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-perfectionist": "5.14.0",
+    "eslint-plugin-unicorn": "81.0.2",
+    "typescript-eslint": "8.76.0"
+  },
+  "devDependencies": {
+    "@types/estree": "1.0.11",
+    "@types/node": "26.6.12",
+    "eslint-plugin-eslint-plugin": "7.6.2",
+    "knip": "6.57.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3"
+  }
+}
