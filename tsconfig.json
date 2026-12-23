@@ -1,5 +1,5 @@
 {
-  "exclude": ["coverage/**", "test/fixture/**"],
+  "exclude": ["coverage/**", "test/fixture/**", "types/**"],
   "compilerOptions": {
     "types": ["node"],
     "target": "ESNext",

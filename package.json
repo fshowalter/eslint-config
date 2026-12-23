@@ -5,8 +5,14 @@
   "license": "MIT",
   "type": "module",
   "exports": {
-    ".": "./index.js",
-    "./plugin": "./plugin/index.js"
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.js"
+    },
+    "./plugin": {
+      "types": "./types/plugin/index.d.ts",
+      "default": "./plugin/index.js"
+    }
   },
   "bin": {
     "eslint-frank": "./bin/eslint-frank.js"
@@ -14,7 +20,8 @@
   "files": [
     "index.js",
     "bin",
-    "plugin"
+    "plugin",
+    "types"
   ],
   "scripts": {
     "test": "node --test test/*.test.js",
@@ -23,7 +30,8 @@
     "knip": "knip",
     "lint": "node bin/eslint-frank.js",
     "lint:fix": "node bin/eslint-frank.js --fix",
-    "check": "tsc"
+    "check": "tsc",
+    "build:types": "tsc -p tsconfig.build.json"
   },
   "peerDependencies": {
     "typescript": ">=5.0.0"
@@ -42,5 +50,6 @@
     "knip": "6.57.0",
     "prettier": "3.10.3",
     "typescript": "6.0.3"
-  }
+  },
+  "types": "./types/index.d.ts"
 }
