@@ -19,7 +19,7 @@
     "types"
   ],
   "scripts": {
-    "test": "node --test test/*.test.js",
+    "test": "TSESTREE_SINGLE_RUN=false node --test test/*.test.js",
     "format": "prettier . --check",
     "format:fix": "prettier . --write",
     "knip": "knip",
