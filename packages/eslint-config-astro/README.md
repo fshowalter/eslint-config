@@ -26,9 +26,9 @@ npm install -D eslint tailwindcss @fshowalter/eslint-config-typed @fshowalter/es
 `eslint.config.js`:
 
 ```js
-import frankAstro from "@fshowalter/eslint-config-astro";
+import eslintConfigAstro from "@fshowalter/eslint-config-astro";
 
-export default frankAstro({
+export default eslintConfigAstro({
   tsconfigRootDir: import.meta.dirname,
 });
 ```

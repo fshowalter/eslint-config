@@ -4,7 +4,7 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import frank from "../index.js";
+import eslintConfigTyped from "../index.js";
 
 const fixtureDir = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -15,12 +15,15 @@ const fixtureDir = path.join(
  * Lints one fixture file with the shared config and returns the rule ids it
  * reports.
  * @param {string} file Path relative to the fixture project.
- * @param {Partial<import("../index.js").FrankOptions>} [options]
+ * @param {Partial<import("../index.js").EslintConfigTypedOptions>} [options]
  */
 async function ruleIdsFor(file, options = {}) {
   const eslint = new ESLint({
     cwd: fixtureDir,
-    overrideConfig: frank({ tsconfigRootDir: fixtureDir, ...options }),
+    overrideConfig: eslintConfigTyped({
+      tsconfigRootDir: fixtureDir,
+      ...options,
+    }),
     overrideConfigFile: true,
   });
   const [result] = await eslint.lintFiles([file]);
@@ -35,7 +38,7 @@ async function ruleIdsFor(file, options = {}) {
 async function rulesFor(file) {
   const eslint = new ESLint({
     cwd: fixtureDir,
-    overrideConfig: frank({ tsconfigRootDir: fixtureDir }),
+    overrideConfig: eslintConfigTyped({ tsconfigRootDir: fixtureDir }),
     overrideConfigFile: true,
   });
   const config = /** @type {{ rules: Record<string, unknown> }} */ (
@@ -45,7 +48,7 @@ async function rulesFor(file) {
   return Object.keys(config.rules);
 }
 
-describe("frank", () => {
+describe("eslintConfigTyped", () => {
   describe("in TypeScript files", () => {
     it("flags mixed type and value imports", async () => {
       const ruleIds = await ruleIdsFor("src/mixed-import.ts");
@@ -111,7 +114,7 @@ describe("frank", () => {
     it("always ignores coverage/", async () => {
       const eslint = new ESLint({
         cwd: fixtureDir,
-        overrideConfig: frank({ tsconfigRootDir: fixtureDir }),
+        overrideConfig: eslintConfigTyped({ tsconfigRootDir: fixtureDir }),
         overrideConfigFile: true,
       });
 
@@ -121,7 +124,7 @@ describe("frank", () => {
     it("adds extra ignores", async () => {
       const eslint = new ESLint({
         cwd: fixtureDir,
-        overrideConfig: frank({
+        overrideConfig: eslintConfigTyped({
           ignores: ["dist/"],
           tsconfigRootDir: fixtureDir,
         }),

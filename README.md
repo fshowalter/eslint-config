@@ -10,6 +10,25 @@ version.
 | [`@fshowalter/eslint-config-react`](packages/eslint-config-react)   | React components; layer on the base or the Astro config.                                                                                |
 | [`@fshowalter/eslint-config-vitest`](packages/eslint-config-vitest) | Vitest tests; layer on the base or the Astro config.                                                                                    |
 
+**How they combine:** start from exactly one config that includes the base,
+either `-typed` or `-astro` (which builds on `-typed`), then add `-react` and
+`-vitest` as needed. The add-ons only cover their own files and don't include
+the base again: a second copy listed later would re-enable rules the Astro
+config turns off. Combine them with `defineConfig` from `eslint/config`:
+
+```js
+import eslintConfigAstro from "@fshowalter/eslint-config-astro";
+import eslintConfigReact from "@fshowalter/eslint-config-react";
+import eslintConfigVitest from "@fshowalter/eslint-config-vitest";
+import { defineConfig } from "eslint/config";
+
+export default defineConfig(
+  eslintConfigAstro({ tsconfigRootDir: import.meta.dirname }),
+  eslintConfigReact(),
+  eslintConfigVitest(),
+);
+```
+
 eslint is a peer dependency of each, and the layers peer-depend on the base, so
 a project installs eslint and every package it uses. See each package's README.
 

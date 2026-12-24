@@ -23,9 +23,9 @@ npm install -D eslint @fshowalter/eslint-config-typed
 `eslint.config.js`:
 
 ```js
-import frank from "@fshowalter/eslint-config-typed";
+import eslintConfigTyped from "@fshowalter/eslint-config-typed";
 
-export default frank({ tsconfigRootDir: import.meta.dirname });
+export default eslintConfigTyped({ tsconfigRootDir: import.meta.dirname });
 ```
 
 Options: `ignores` (extra paths, added to `coverage/`) and
