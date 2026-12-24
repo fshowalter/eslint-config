@@ -51,6 +51,7 @@ const root = path.resolve(import.meta.dirname, "..");
  * @property {string} name
  * @property {string} version
  * @property {string[]} files
+ * @property {Record<string, string>} [dependencies]
  */
 
 /**
@@ -75,6 +76,19 @@ export function plan({ bump = "patch", force = false } = {}) {
     );
   }
   const committedMajor = Number([...majors][0]);
+
+  // Sibling dependencies are exact X.0.0 in the repo (so the workspace link
+  // satisfies them) and stamped with the released version at publish.
+  const siblings = new Set(packages.map(({ json }) => json.name));
+  for (const { json } of packages) {
+    for (const [name, range] of Object.entries(json.dependencies ?? {})) {
+      if (siblings.has(name) && range !== `${committedMajor}.0.0`) {
+        throw new Error(
+          `${json.name} depends on ${name}@${range}; expected ${committedMajor}.0.0. Sibling dependencies change only through npm run bump-major.`,
+        );
+      }
+    }
+  }
 
   const last = lastTag();
   const [major, minor, patch] = (last ?? "v0.0.0")
@@ -132,17 +146,28 @@ export function plan({ bump = "patch", force = false } = {}) {
 }
 
 /**
- * Stamps the version into every package (not committed) and publishes them,
+ * Stamps the version into every package, and into sibling dependencies (not
+ * committed), and publishes them,
  * base first. Versions already on npm are skipped, so a rerun finishes a
  * partial release.
  * @param {string} version
  */
 export function publish(version) {
   const packages = workspaces();
+  const siblings = new Set(packages.map(({ json }) => json.name));
   for (const { dir, json } of packages) {
+    // A sibling dependency is pinned to the version published alongside it.
+    const dependencies = json.dependencies && {
+      ...json.dependencies,
+      ...Object.fromEntries(
+        Object.keys(json.dependencies)
+          .filter((name) => siblings.has(name))
+          .map((name) => [name, version]),
+      ),
+    };
     writeFileSync(
       path.join(root, dir, "package.json"),
-      `${JSON.stringify({ ...json, version }, undefined, 2)}\n`,
+      `${JSON.stringify({ ...json, dependencies, version }, undefined, 2)}\n`,
     );
   }
   for (const { dir, json } of packages) {

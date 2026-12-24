@@ -29,8 +29,12 @@ export default defineConfig(
 );
 ```
 
-eslint is a peer dependency of each, and the layers peer-depend on the base, so
-a project installs eslint and every package it uses. See each package's README.
+eslint is a peer dependency of each, so a project installs it alongside.
+`-astro` depends on `-typed` at the exact version released with it, so an
+Astro site installs eslint, Tailwind and `-astro` (plus `-react`/`-vitest`) and
+gets the matching base automatically. `-react` and `-vitest` peer-depend on the
+base: on an Astro site `-astro` provides it, and anywhere else the project
+installs `-typed` itself. See each package's README.
 
 ## Development
 
@@ -49,7 +53,8 @@ trusted publishing, so there are no tokens.
 
 - **Patch** by default; run the workflow by hand with `bump: minor` for a minor.
 - **Major:** run `npm run bump-major` in the breaking change. It moves every
-  committed version and every peer range on a sibling package to the next major,
+  committed version and every dependency (exact) and peer range on a sibling
+  package to the next major,
   and the release publishes that major. A commit with a `BREAKING CHANGE:` line
   but no bump makes the release fail instead of shipping a patch.
 

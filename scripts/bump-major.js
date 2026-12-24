@@ -1,5 +1,6 @@
 // Moves every package to the next major: sets each committed version to
-// (X+1).0.0 and each range on a sibling package to ^(X+1).0.0. Run it in the
+// (X+1).0.0, each dependency on a sibling package to (X+1).0.0, and each peer
+// range on one to ^(X+1).0.0. Run it in the
 // change that breaks consumers; the next release then publishes (X+1).0.0.
 
 import console from "node:console";
@@ -31,9 +32,14 @@ const siblings = new Set(packages.map(({ json }) => json.name));
 
 for (const { file, json } of packages) {
   json.version = `${next}.0.0`;
-  for (const deps of [json.dependencies, json.peerDependencies]) {
+  // Sibling dependencies are exact (the release stamps the published version);
+  // sibling peers are ranges.
+  for (const [deps, range] of /** @type {const} */ ([
+    [json.dependencies, `${next}.0.0`],
+    [json.peerDependencies, `^${next}.0.0`],
+  ])) {
     for (const name of Object.keys(deps ?? {})) {
-      if (deps && siblings.has(name)) deps[name] = `^${next}.0.0`;
+      if (deps && siblings.has(name)) deps[name] = range;
     }
   }
   writeFileSync(file, `${JSON.stringify(json, undefined, 2)}\n`);

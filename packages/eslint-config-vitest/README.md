@@ -12,7 +12,14 @@ its rules use.
 
 ## Install
 
-eslint and the base are peer dependencies, so install all three:
+eslint and the base are peer dependencies. On an Astro site,
+`@fshowalter/eslint-config-astro` already brings the base:
+
+```
+npm install -D eslint tailwindcss @fshowalter/eslint-config-astro @fshowalter/eslint-config-vitest
+```
+
+Anywhere else, install the base yourself:
 
 ```
 npm install -D eslint @fshowalter/eslint-config-typed @fshowalter/eslint-config-vitest

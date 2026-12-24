@@ -16,11 +16,11 @@ Formerly `@fshowalter/eslint-config-astro-and-tailwind`.
 
 ## Install
 
-eslint, Tailwind and the base are peer dependencies, so install them
-alongside:
+eslint and Tailwind are peer dependencies, so install them alongside. The base
+comes with it, at the exact version released with this one:
 
 ```
-npm install -D eslint tailwindcss @fshowalter/eslint-config-typed @fshowalter/eslint-config-astro
+npm install -D eslint tailwindcss @fshowalter/eslint-config-astro
 ```
 
 `eslint.config.js`:
