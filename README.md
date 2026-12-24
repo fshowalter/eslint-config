@@ -6,11 +6,10 @@ Shared eslint rules for Vitest, layered on
 
 ## Install
 
-This package takes the base as a peer dependency, so the project lists the
-base itself (which also links its `eslint-frank` CLI). Install both:
+eslint and the base are peer dependencies, so install all three:
 
 ```
-npm install -D @fshowalter/eslint-config @fshowalter/eslint-config-vitest
+npm install -D eslint @fshowalter/eslint-config @fshowalter/eslint-config-vitest
 ```
 
 `eslint.config.js`:
