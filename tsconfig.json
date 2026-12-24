@@ -1,5 +1,10 @@
 {
-  "exclude": ["coverage/**", "test/fixture/**", "types/**"],
+  "exclude": [
+    "coverage/**",
+    "node_modules/**",
+    "packages/*/test/fixture/**",
+    "packages/*/types/**"
+  ],
   "compilerOptions": {
     "types": ["node"],
     "target": "ESNext",

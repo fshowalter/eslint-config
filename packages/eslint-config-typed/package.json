@@ -1,0 +1,49 @@
+{
+  "name": "@fshowalter/eslint-config-typed",
+  "version": "3.0.0",
+  "description": "Shared base eslint config with type-checked rules and plugins for Frank's projects.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fshowalter/eslint-configs.git",
+    "directory": "packages/eslint-config-typed"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.js"
+    },
+    "./plugin": {
+      "types": "./types/plugin/index.d.ts",
+      "default": "./plugin/index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "plugin",
+    "types"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build:types": "tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {
+    "eslint": "^10.0.0",
+    "typescript": ">=5.0.0"
+  },
+  "dependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint-plugin-perfectionist": "5.14.0",
+    "eslint-plugin-unicorn": "81.0.2",
+    "typescript-eslint": "8.76.0"
+  },
+  "devDependencies": {
+    "@types/estree": "1.0.11"
+  },
+  "types": "./types/index.d.ts",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
