@@ -10,11 +10,10 @@ on top.
 
 ## Install
 
-Install both packages. This package takes the base as a peer dependency, so
-the project lists the base itself (which also links its `eslint-frank` CLI):
+eslint and the base are peer dependencies, so install all three:
 
 ```
-npm install -D @fshowalter/eslint-config @fshowalter/eslint-config-astro-and-tailwind
+npm install -D eslint @fshowalter/eslint-config @fshowalter/eslint-config-astro-and-tailwind
 ```
 
 `eslint.config.js`:
@@ -30,9 +29,9 @@ export default frankAstroAndTailwind({
 Options: `tailwindEntryPoint` (default `src/css/tailwind.css`) and `ignores` (extra paths, added to `dist/`,
 `.astro/`, `content/`, `public/` and `coverage/`).
 
-`package.json` scripts use the base package's CLI:
+`package.json` scripts:
 
 ```json
-"lint": "eslint-frank",
-"lint:fix": "eslint-frank --fix"
+"lint": "eslint .",
+"lint:fix": "eslint --fix ."
 ```
