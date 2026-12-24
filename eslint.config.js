@@ -5,7 +5,7 @@ import frank from "./index.js";
 
 export default defineConfig(
   frank({
-    ignores: ["test/fixture/", "test/tmp-*/", "types/"],
+    ignores: ["test/fixture/", "types/"],
     restrictParentImports: false,
     tsconfigRootDir: import.meta.dirname,
   }),
