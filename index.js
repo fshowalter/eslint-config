@@ -1,5 +1,5 @@
 import eslintReact from "@eslint-react/eslint-plugin";
-import { defineConfig } from "eslint-config-frank";
+import { defineConfig } from "@fshowalter/eslint-config";
 
 /**
  * @typedef {object} FrankReactOptions
@@ -7,8 +7,8 @@ import { defineConfig } from "eslint-config-frank";
  */
 
 /**
- * The shared eslint config for React components, layered on eslint-config-frank
- * (or eslint-config-frank-astro-and-tailwind).
+ * The shared eslint config for React components, layered on @fshowalter/eslint-config
+ * (or @fshowalter/eslint-config-astro-and-tailwind).
  * @param {FrankReactOptions} [options]
  */
 export default function frankReact({ files = ["**/*.tsx"] } = {}) {
