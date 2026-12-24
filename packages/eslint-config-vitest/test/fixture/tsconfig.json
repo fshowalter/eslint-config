@@ -1,0 +1,12 @@
+{
+  "include": ["**/*"],
+  "compilerOptions": {
+    "types": ["node"],
+    "target": "ESNext",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "strict": true
+  }
+}
