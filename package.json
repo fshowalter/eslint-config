@@ -1,7 +1,7 @@
 {
   "name": "@fshowalter/eslint-config",
   "version": "0.0.0-development",
-  "description": "Shared base eslint config, plugin and CLI for Frank's projects.",
+  "description": "Shared base eslint config and plugins for Frank's projects.",
   "license": "MIT",
   "repository": {
     "type": "git",
