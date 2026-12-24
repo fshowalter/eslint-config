@@ -10,8 +10,31 @@ version.
 | [`@fshowalter/eslint-config-react`](packages/eslint-config-react)   | React components; layer on the base or the Astro config.                                                                                |
 | [`@fshowalter/eslint-config-vitest`](packages/eslint-config-vitest) | Vitest tests; layer on the base or the Astro config.                                                                                    |
 
-eslint is a peer dependency of each, and the layers peer-depend on the base, so
-a project installs eslint and every package it uses. See each package's README.
+**How they combine:** start from exactly one config that includes the base,
+either `-typed` or `-astro` (which builds on `-typed`), then add `-react` and
+`-vitest` as needed. The add-ons only cover their own files and don't include
+the base again: a second copy listed later would re-enable rules the Astro
+config turns off. Combine them with `defineConfig` from `eslint/config`:
+
+```js
+import eslintConfigAstro from "@fshowalter/eslint-config-astro";
+import eslintConfigReact from "@fshowalter/eslint-config-react";
+import eslintConfigVitest from "@fshowalter/eslint-config-vitest";
+import { defineConfig } from "eslint/config";
+
+export default defineConfig(
+  eslintConfigAstro({ tsconfigRootDir: import.meta.dirname }),
+  eslintConfigReact(),
+  eslintConfigVitest(),
+);
+```
+
+eslint is a peer dependency of each, so a project installs it alongside.
+`-astro` depends on `-typed` at the exact version released with it, so an
+Astro site installs eslint, Tailwind and `-astro` (plus `-react`/`-vitest`) and
+gets the matching base automatically. `-react` and `-vitest` peer-depend on the
+base: on an Astro site `-astro` provides it, and anywhere else the project
+installs `-typed` itself. See each package's README.
 
 ## Development
 
@@ -30,7 +53,8 @@ trusted publishing, so there are no tokens.
 
 - **Patch** by default; run the workflow by hand with `bump: minor` for a minor.
 - **Major:** run `npm run bump-major` in the breaking change. It moves every
-  committed version and every peer range on a sibling package to the next major,
+  committed version and every dependency (exact) and peer range on a sibling
+  package to the next major,
   and the release publishes that major. A commit with a `BREAKING CHANGE:` line
   but no bump makes the release fail instead of shipping a patch.
 

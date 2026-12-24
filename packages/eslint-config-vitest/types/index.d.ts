@@ -1,15 +1,15 @@
 /**
- * @typedef {object} FrankVitestOptions
+ * @typedef {object} EslintConfigVitestOptions
  * @property {string[]} [files] The test files to lint. Defaults to
  *   `src/**\/?(*.)+(spec|test).[jt]s?(x)`.
  */
 /**
  * The shared eslint config for Vitest tests, layered on @fshowalter/eslint-config-typed
  * (or @fshowalter/eslint-config-astro).
- * @param {FrankVitestOptions} [options]
+ * @param {EslintConfigVitestOptions} [options]
  */
-export default function frankVitest({ files, }?: FrankVitestOptions): import("eslint/config").ConfigObject[];
-export type FrankVitestOptions = {
+export default function eslintConfigVitest({ files, }?: EslintConfigVitestOptions): import("eslint/config").ConfigObject[];
+export type EslintConfigVitestOptions = {
     /**
      * The test files to lint. Defaults to
      * `src/**\/?(*.)+(spec|test).[jt]s?(x)`.

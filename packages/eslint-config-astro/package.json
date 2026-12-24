@@ -1,6 +1,6 @@
 {
   "name": "@fshowalter/eslint-config-astro",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Shared eslint config for Frank's Astro sites (with Tailwind), built on @fshowalter/eslint-config-typed.",
   "license": "MIT",
   "repository": {
@@ -23,11 +23,11 @@
     "build:types": "tsc -p tsconfig.build.json"
   },
   "peerDependencies": {
-    "@fshowalter/eslint-config-typed": "^3.0.0",
     "eslint": "^10.0.0",
     "tailwindcss": "^4.1.17"
   },
   "dependencies": {
+    "@fshowalter/eslint-config-typed": "4.0.0",
     "eslint-plugin-astro": "3.2.3",
     "eslint-plugin-better-tailwindcss": "4.12.0"
   },

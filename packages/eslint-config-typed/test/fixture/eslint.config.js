@@ -1,3 +1,3 @@
-import frank from "../../index.js";
+import eslintConfigTyped from "../../index.js";
 
-export default frank({ tsconfigRootDir: import.meta.dirname });
+export default eslintConfigTyped({ tsconfigRootDir: import.meta.dirname });

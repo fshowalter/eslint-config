@@ -15,6 +15,11 @@
     {
       "matchDepTypes": ["peerDependencies"],
       "enabled": false
+    },
+    {
+      "description": "Sibling packages are linked by the workspace and stamped at release; never bump them here.",
+      "matchPackageNames": ["@fshowalter/eslint-config**"],
+      "enabled": false
     }
   ]
 }

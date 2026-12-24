@@ -1,14 +1,14 @@
 /**
- * @typedef {object} FrankReactOptions
+ * @typedef {object} EslintConfigReactOptions
  * @property {string[]} [files] The React files to lint. Defaults to `**\/*.tsx`.
  */
 /**
  * The shared eslint config for React components, layered on @fshowalter/eslint-config-typed
  * (or @fshowalter/eslint-config-astro).
- * @param {FrankReactOptions} [options]
+ * @param {EslintConfigReactOptions} [options]
  */
-export default function frankReact({ files }?: FrankReactOptions): import("eslint/config").ConfigObject[];
-export type FrankReactOptions = {
+export default function eslintConfigReact({ files }?: EslintConfigReactOptions): import("eslint/config").ConfigObject[];
+export type EslintConfigReactOptions = {
     /**
      * The React files to lint. Defaults to `**\/*.tsx`.
      */

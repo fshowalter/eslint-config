@@ -6,13 +6,13 @@ import tsEslint from "typescript-eslint";
 
 import separateTypeImports from "./plugin/index.js";
 
-// Re-exported so configs built on this one (@fshowalter/eslint-config-astro, or a
-// project's own overrides) can use them without depending on them directly.
-export { defineConfig } from "eslint/config";
+// Re-exported so configs built on this one (@fshowalter/eslint-config-astro)
+// use the same typescript-eslint this config registers. For combining configs,
+// projects use defineConfig from eslint/config: eslint is their own dependency.
 export { default as tsEslint } from "typescript-eslint";
 
 /**
- * @typedef {object} FrankOptions
+ * @typedef {object} EslintConfigTypedOptions
  * @property {string} tsconfigRootDir The project root; pass `import.meta.dirname`.
  * @property {string[]} [ignores] Extra paths to ignore, added to `coverage/`.
  * @property {boolean} [restrictParentImports] Ban `../` imports. Defaults to true.
@@ -20,9 +20,9 @@ export { default as tsEslint } from "typescript-eslint";
 
 /**
  * The shared base eslint config.
- * @param {FrankOptions} options
+ * @param {EslintConfigTypedOptions} options
  */
-export default function frank({
+export default function eslintConfigTyped({
   ignores = [],
   restrictParentImports = true,
   tsconfigRootDir,

@@ -1,17 +1,16 @@
 /**
- * @typedef {object} FrankOptions
+ * @typedef {object} EslintConfigTypedOptions
  * @property {string} tsconfigRootDir The project root; pass `import.meta.dirname`.
  * @property {string[]} [ignores] Extra paths to ignore, added to `coverage/`.
  * @property {boolean} [restrictParentImports] Ban `../` imports. Defaults to true.
  */
 /**
  * The shared base eslint config.
- * @param {FrankOptions} options
+ * @param {EslintConfigTypedOptions} options
  */
-export default function frank({ ignores, restrictParentImports, tsconfigRootDir, }: FrankOptions): import("eslint/config").ConfigObject[];
-export { defineConfig } from "eslint/config";
+export default function eslintConfigTyped({ ignores, restrictParentImports, tsconfigRootDir, }: EslintConfigTypedOptions): import("eslint/config").ConfigObject[];
 export { default as tsEslint } from "typescript-eslint";
-export type FrankOptions = {
+export type EslintConfigTypedOptions = {
     /**
      * The project root; pass `import.meta.dirname`.
      */

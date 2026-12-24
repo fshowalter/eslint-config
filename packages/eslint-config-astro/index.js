@@ -1,9 +1,10 @@
-import frank, { defineConfig, tsEslint } from "@fshowalter/eslint-config-typed";
+import eslintConfigTyped, { tsEslint } from "@fshowalter/eslint-config-typed";
 import eslintPluginAstro from "eslint-plugin-astro";
 import eslintPluginBetterTailwindcss from "eslint-plugin-better-tailwindcss";
+import { defineConfig } from "eslint/config";
 
 /**
- * @typedef {object} FrankAstroOptions
+ * @typedef {object} EslintConfigAstroOptions
  * @property {string} tsconfigRootDir The project root; pass `import.meta.dirname`.
  * @property {string} [tailwindEntryPoint] The Tailwind CSS entry point.
  *   Defaults to `src/css/tailwind.css`.
@@ -15,15 +16,15 @@ import eslintPluginBetterTailwindcss from "eslint-plugin-better-tailwindcss";
  * The shared eslint config for Astro + Tailwind sites, built on
  * @fshowalter/eslint-config-typed. Layer @fshowalter/eslint-config-react and
  * @fshowalter/eslint-config-vitest on top for React components and Vitest tests.
- * @param {FrankAstroOptions} options
+ * @param {EslintConfigAstroOptions} options
  */
-export default function frankAstro({
+export default function eslintConfigAstro({
   ignores = [],
   tailwindEntryPoint = "src/css/tailwind.css",
   tsconfigRootDir,
 }) {
   return defineConfig(
-    frank({
+    eslintConfigTyped({
       ignores: ["dist/", ".astro/", "content/", "public/", ...ignores],
       tsconfigRootDir,
     }),
