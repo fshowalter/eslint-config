@@ -36,7 +36,7 @@
     "@eslint/js": "10.0.1",
     "eslint-plugin-perfectionist": "5.14.0",
     "eslint-plugin-unicorn": "81.0.2",
-    "typescript-eslint": "8.76.0"
+    "typescript-eslint": "8.77.0"
   },
   "devDependencies": {
     "@types/estree": "1.0.11"
