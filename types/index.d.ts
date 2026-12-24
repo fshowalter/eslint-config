@@ -8,8 +8,8 @@
  */
 /**
  * The shared eslint config for Astro + Tailwind sites, built on
- * eslint-config-frank. Layer eslint-config-frank-react and
- * eslint-config-frank-vitest on top for React components and Vitest tests.
+ * @fshowalter/eslint-config. Layer @fshowalter/eslint-config-react and
+ * @fshowalter/eslint-config-vitest on top for React components and Vitest tests.
  * @param {FrankAstroAndTailwindOptions} options
  */
 export default function frankAstroAndTailwind({ ignores, tailwindEntryPoint, tsconfigRootDir, }: FrankAstroAndTailwindOptions): import("eslint/config").ConfigObject[];

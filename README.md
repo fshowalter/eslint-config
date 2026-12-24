@@ -1,26 +1,26 @@
-# eslint-config-frank-astro-and-tailwind
+# @fshowalter/eslint-config-astro-and-tailwind
 
 Shared eslint config for my Astro + Tailwind sites, built on
-[eslint-config-frank](https://github.com/fshowalter/eslint-config-frank). Adds
+[@fshowalter/eslint-config](https://github.com/fshowalter/eslint-config). Adds
 Astro and better-tailwindcss rules. For React components and Vitest tests, layer
-[eslint-config-frank-react](https://github.com/fshowalter/eslint-config-frank-react)
+[@fshowalter/eslint-config-react](https://github.com/fshowalter/eslint-config-react)
 and
-[eslint-config-frank-vitest](https://github.com/fshowalter/eslint-config-frank-vitest)
+[@fshowalter/eslint-config-vitest](https://github.com/fshowalter/eslint-config-vitest)
 on top.
 
 ## Install
 
-Install both packages. `allow-git = "root"` only allows git dependencies the
-project lists itself, so this package takes the base as a peer dependency:
+Install both packages. This package takes the base as a peer dependency, so
+the project lists the base itself (which also links its `eslint-frank` CLI):
 
 ```
-npm install -D git+https://github.com/fshowalter/eslint-config-frank.git git+https://github.com/fshowalter/eslint-config-frank-astro-and-tailwind.git
+npm install -D @fshowalter/eslint-config @fshowalter/eslint-config-astro-and-tailwind
 ```
 
 `eslint.config.js`:
 
 ```js
-import frankAstroAndTailwind from "eslint-config-frank-astro-and-tailwind";
+import frankAstroAndTailwind from "@fshowalter/eslint-config-astro-and-tailwind";
 
 export default frankAstroAndTailwind({
   tsconfigRootDir: import.meta.dirname,
