@@ -1,16 +1,15 @@
+import frank, { defineConfig } from "@fshowalter/eslint-config-typed";
 import eslintPlugin from "eslint-plugin-eslint-plugin";
-import { defineConfig } from "eslint/config";
 
-import frank from "./index.js";
-
+// The repo lints itself with the base config, through the workspace link.
 export default defineConfig(
   frank({
-    ignores: ["test/fixture/", "types/"],
+    ignores: ["packages/*/test/fixture/", "packages/*/types/"],
     restrictParentImports: false,
     tsconfigRootDir: import.meta.dirname,
   }),
   {
     ...eslintPlugin.configs.recommended,
-    files: ["plugin/**"],
+    files: ["packages/eslint-config-typed/plugin/**"],
   },
 );

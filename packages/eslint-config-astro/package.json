@@ -1,11 +1,12 @@
 {
-  "name": "@fshowalter/eslint-config-astro-and-tailwind",
-  "version": "0.0.0-development",
-  "description": "Shared eslint config for Frank's Astro + Tailwind sites, built on @fshowalter/eslint-config.",
+  "name": "@fshowalter/eslint-config-astro",
+  "version": "3.0.0",
+  "description": "Shared eslint config for Frank's Astro sites (with Tailwind), built on @fshowalter/eslint-config-typed.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/fshowalter/eslint-config-astro-and-tailwind.git"
+    "url": "git+https://github.com/fshowalter/eslint-configs.git",
+    "directory": "packages/eslint-config-astro"
   },
   "type": "module",
   "exports": {
@@ -19,27 +20,12 @@
     "types"
   ],
   "scripts": {
-    "test": "TSESTREE_SINGLE_RUN=false node --test test/*.test.js",
-    "format": "prettier . --check",
-    "format:fix": "prettier . --write",
-    "knip": "knip",
-    "lint": "eslint .",
-    "lint:fix": "eslint --fix .",
-    "check": "tsc",
     "build:types": "tsc -p tsconfig.build.json"
   },
   "peerDependencies": {
-    "@fshowalter/eslint-config": "^2.0.0",
-    "eslint": "^10.0.0"
-  },
-  "devDependencies": {
-    "@fshowalter/eslint-config": "2.0.0",
-    "@types/node": "26.6.12",
-    "eslint": "10.17.0",
-    "knip": "6.57.0",
-    "prettier": "3.10.3",
-    "tailwindcss": "4.3.5",
-    "typescript": "6.0.3"
+    "@fshowalter/eslint-config-typed": "^3.0.0",
+    "eslint": "^10.0.0",
+    "tailwindcss": "^4.1.17"
   },
   "dependencies": {
     "eslint-plugin-astro": "3.2.3",

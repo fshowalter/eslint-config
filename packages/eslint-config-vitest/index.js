@@ -1,4 +1,4 @@
-import { defineConfig } from "@fshowalter/eslint-config";
+import { defineConfig } from "@fshowalter/eslint-config-typed";
 import vitestPlugin from "@vitest/eslint-plugin";
 
 /**
@@ -8,8 +8,8 @@ import vitestPlugin from "@vitest/eslint-plugin";
  */
 
 /**
- * The shared eslint config for Vitest tests, layered on @fshowalter/eslint-config
- * (or @fshowalter/eslint-config-astro-and-tailwind).
+ * The shared eslint config for Vitest tests, layered on @fshowalter/eslint-config-typed
+ * (or @fshowalter/eslint-config-astro).
  * @param {FrankVitestOptions} [options]
  */
 export default function frankVitest({

@@ -85,7 +85,7 @@ jobs:
       - name: check committed declarations are current
         run: |
           npm run build:types &&
-          git diff --exit-code -- types
+          git diff --exit-code -- packages/*/types
 
   lint:
     runs-on: ubuntu-latest

@@ -1,0 +1,29 @@
+{
+  "name": "eslint-configs",
+  "private": true,
+  "description": "Frank's shared eslint configs, released together under one version.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "format": "prettier . --check",
+    "format:fix": "prettier . --write",
+    "knip": "knip",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "check": "tsc",
+    "build:types": "npm run build:types --workspaces",
+    "bump-major": "node scripts/bump-major.js"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "eslint-plugin-eslint-plugin": "7.6.2",
+    "knip": "6.57.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3"
+  }
+}

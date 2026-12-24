@@ -1,11 +1,12 @@
 {
-  "name": "@fshowalter/eslint-config",
-  "version": "0.0.0-development",
-  "description": "Shared base eslint config and plugins for Frank's projects.",
+  "name": "@fshowalter/eslint-config-typed",
+  "version": "3.0.0",
+  "description": "Shared base eslint config with type-checked rules and plugins for Frank's projects.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/fshowalter/eslint-config.git"
+    "url": "git+https://github.com/fshowalter/eslint-configs.git",
+    "directory": "packages/eslint-config-typed"
   },
   "type": "module",
   "exports": {
@@ -25,12 +26,6 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.js",
-    "format": "prettier . --check",
-    "format:fix": "prettier . --write",
-    "knip": "knip",
-    "lint": "eslint .",
-    "lint:fix": "eslint --fix .",
-    "check": "tsc",
     "build:types": "tsc -p tsconfig.build.json"
   },
   "peerDependencies": {
@@ -44,13 +39,7 @@
     "typescript-eslint": "8.76.0"
   },
   "devDependencies": {
-    "@types/estree": "1.0.11",
-    "@types/node": "26.6.12",
-    "eslint": "10.17.0",
-    "eslint-plugin-eslint-plugin": "7.6.2",
-    "knip": "6.57.0",
-    "prettier": "3.10.3",
-    "typescript": "6.0.3"
+    "@types/estree": "1.0.11"
   },
   "types": "./types/index.d.ts",
   "publishConfig": {

@@ -1,10 +1,15 @@
-# @fshowalter/eslint-config
+# @fshowalter/eslint-config-typed
 
-Shared base eslint config and plugins for my projects. Includes the
-`separate-type-imports` rule (formerly `eslint-plugin-separate-type-imports`).
+Shared base eslint config and plugins for my projects, with typescript-eslint's
+**type-checked** rules. That means the project needs `typescript` and a
+`tsconfig.json` covering the files it lints (plain JavaScript works too, with
+`allowJs`/`checkJs`). Includes the `separate-type-imports` rule (formerly
+`eslint-plugin-separate-type-imports`).
+
+Formerly `@fshowalter/eslint-config`.
 
 For Astro sites, add
-[@fshowalter/eslint-config-astro-and-tailwind](https://github.com/fshowalter/eslint-config-astro-and-tailwind)
+[@fshowalter/eslint-config-astro](https://github.com/fshowalter/eslint-configs/tree/main/packages/eslint-config-astro)
 as well.
 
 ## Install
@@ -12,13 +17,13 @@ as well.
 eslint is a peer dependency, so install it alongside:
 
 ```
-npm install -D eslint @fshowalter/eslint-config
+npm install -D eslint @fshowalter/eslint-config-typed
 ```
 
 `eslint.config.js`:
 
 ```js
-import frank from "@fshowalter/eslint-config";
+import frank from "@fshowalter/eslint-config-typed";
 
 export default frank({ tsconfigRootDir: import.meta.dirname });
 ```
